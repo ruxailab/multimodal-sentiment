@@ -1,0 +1,16 @@
+# Base
+numpy>=1.24
+opencv-python-headless>=4.8
+pandas>=2.0
+
+# Webcam (leve)
+mediapipe>=0.10.14
+
+# Áudio (leve)
+librosa>=0.10
+soundfile>=0.12
+faster-whisper>=1.0
+
+# Screen share (OCR opcional)
+pytesseract>=0.3.10
+Pillow>=10.0

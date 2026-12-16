@@ -1,0 +1,75 @@
+{
+  "architecture": "Multimodal Sentiment",
+  "description": "Pipeline híbrida auditável: webcam + áudio + screen share (vídeo) + mouse tracking.",
+  "inputs": {
+    "webcam_video": "/home/juliobonow/github/test/sentiment test/assets/TMpTRuAThCwcvb60fXyl/Marc/task_4/webcam/1796915373714.webm",
+    "audio_source": "/home/juliobonow/github/test/sentiment test/assets/TMpTRuAThCwcvb60fXyl/Marc/task_4/audio/1796915373709.webm",
+    "screen_video": "/home/juliobonow/github/test/sentiment test/assets/TMpTRuAThCwcvb60fXyl/Marc/task_4/screen/1796915373716.webm",
+    "mouse_tracking": "/home/juliobonow/github/test/sentiment test/assets/TMpTRuAThCwcvb60fXyl/Marc/task_4/mouse_tracking/b3d778aa011b000ad0f3466ac2f393aa.ndjson"
+  },
+  "duration_seconds": 78.95454545454545,
+  "config": {
+    "output_dir": "/home/juliobonow/github/test/sentiment test/reports/TMpTRuAThCwcvb60fXyl/Marc/task_4",
+    "webcam": {
+      "sample_fps": 2.0,
+      "max_frames": null,
+      "min_detection_confidence": 0.5,
+      "min_presence_confidence": 0.5,
+      "min_tracking_confidence": 0.5,
+      "model_url": "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",
+      "model_path": null
+    },
+    "audio": {
+      "asr_model": "tiny",
+      "asr_language": "pt",
+      "asr_beam_size": 1,
+      "chunk_seconds": 10.0,
+      "sample_rate": 16000,
+      "prosody_frame_seconds": 3.0,
+      "prosody_hop_seconds": 1.5,
+      "enable_asr": false,
+      "enable_prosody": true,
+      "silence_floor_dbfs": -40.0,
+      "min_voiced_ratio": 0.1,
+      "pitch_fmin": 50.0,
+      "pitch_fmax": 400.0
+    },
+    "screen": {
+      "sample_fps": 0.5,
+      "max_frames": null,
+      "ocr_lang": "por+eng",
+      "enable_ocr": true,
+      "change_threshold": 12.0
+    },
+    "fusion": {
+      "window_seconds": 5.0
+    }
+  },
+  "counts": {
+    "webcam_samples": 153,
+    "audio_segments": 53,
+    "screen_samples": 39,
+    "mouse_windows": 14,
+    "fused_windows": 16
+  },
+  "outputs": {
+    "webcam_jsonl": "/home/juliobonow/github/test/sentiment test/reports/TMpTRuAThCwcvb60fXyl/Marc/task_4/webcam_features.jsonl",
+    "audio_jsonl": "/home/juliobonow/github/test/sentiment test/reports/TMpTRuAThCwcvb60fXyl/Marc/task_4/audio_features.jsonl",
+    "screen_jsonl": "/home/juliobonow/github/test/sentiment test/reports/TMpTRuAThCwcvb60fXyl/Marc/task_4/screen_features.jsonl",
+    "mouse_jsonl": "/home/juliobonow/github/test/sentiment test/reports/TMpTRuAThCwcvb60fXyl/Marc/task_4/mouse_features.jsonl",
+    "fused_jsonl": "/home/juliobonow/github/test/sentiment test/reports/TMpTRuAThCwcvb60fXyl/Marc/task_4/fused_timeline.jsonl"
+  },
+  "notes": [
+    "Proxies heurísticos e auditáveis, não diagnóstico clínico.",
+    "Mouse tracking entra em engajamento, carga cognitiva (fallback) e risco de frustração/dificuldade; não altera sentimento/valência.",
+    "Reprocessado a partir de features existentes + mouse (.ndjson)."
+  ],
+  "test_id": "TMpTRuAThCwcvb60fXyl",
+  "respondent_id": "Marc",
+  "task": "task_4",
+  "mouse_tracking": {
+    "available": true,
+    "path": "/home/juliobonow/github/test/sentiment test/assets/TMpTRuAThCwcvb60fXyl/Marc/task_4/mouse_tracking/b3d778aa011b000ad0f3466ac2f393aa.ndjson",
+    "used_in_fusion": true
+  }
+}
